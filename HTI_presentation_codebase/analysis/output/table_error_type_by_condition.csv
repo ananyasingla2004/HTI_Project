@@ -1,0 +1,10 @@
+error_type,condition,mean,count
+fee,A,0.267,15
+fee,B,0.25,16
+fee,C,0.267,15
+probability,A,0.6,15
+probability,B,0.133,15
+probability,C,0.125,16
+risk,A,0.25,16
+risk,B,0.4,15
+risk,C,0.067,15

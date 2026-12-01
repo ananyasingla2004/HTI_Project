@@ -1,0 +1,225 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<title>Explained Advice Study Slide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Fixed 1600x900 slide: title band, trial-flow hero, four content columns, footer strip. */
+:root {
+  --bg: #f3f5f7; --surface: #ffffff; --ink: #17212b; --muted: #5a6875; --line: #d3dae1;
+  --a: #7b8794; --b: #1f7a8c; --c: #4b4fb8; --warn: #b8641a; --good: #2f8a4f;
+  --tint-b: #e3f0f2; --tint-c: #e7e8f7; --tint-warn: #f7ebdf; --tint-good: #e2f1e7;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); }
+.slide { width: 1600px; height: 900px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.45;
+  padding: 36px 48px 26px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 16px; }
+h1, h2 { font-family: var(--display); margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: 38px; font-weight: 800; line-height: 1.05; }
+h2 { font-size: 18px; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.muted { color: var(--muted); }
+
+.top { display: grid; gap: 6px; }
+.top h1 { font-size: 34px; }
+.sub { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.top .lede { font-size: 16.5px; max-width: 900px; }
+.top .lede strong { font-weight: 600; }
+.conds { display: flex; gap: 8px; flex: none; }
+.cond { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; }
+.cond b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; color: var(--bg); font-family: var(--mono); font-size: 12px; }
+.cond.A b { background: var(--a); } .cond.B b { background: var(--b); } .cond.C b { background: var(--c); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.hero { grid-template-columns: 1fr 400px; gap: 24px; align-items: center; padding: 12px 18px; }
+.hero svg { width: 100%; height: auto; display: block; }
+.hero .note { display: grid; gap: 8px; font-size: 14px; color: var(--muted); border-left: 1px solid var(--line); padding-left: 18px; }
+.hero .note b { color: var(--ink); font-weight: 600; }
+
+.cols { display: grid; grid-template-columns: 1.05fr 1fr 1fr 1.15fr; gap: 14px; min-height: 0; }
+
+.ticket { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.ticket div { padding: 5px 8px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.ticket div:nth-child(3n) { border-right: 0; }
+.ticket div:nth-last-child(-n+3) { border-bottom: 0; }
+.ticket dt { font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.ticket dd { margin: 0; font-family: var(--mono); font-size: 14.5px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+th { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 500; }
+.num { text-align: right; font-family: var(--mono); }
+tr.best td { background: var(--tint-good); font-weight: 600; }
+.rule { font-family: var(--mono); font-size: 12.5px; background: var(--bg); border-radius: 6px; padding: 7px 10px; }
+
+.dots { display: flex; gap: 5px; align-items: center; font-size: 13.5px; color: var(--muted); }
+.dot { width: 13px; height: 13px; border-radius: 3px; background: var(--b); flex: none; }
+.dot.bad { background: var(--warn); }
+.err { padding: 7px 10px; border-radius: 6px; background: var(--tint-warn); font-size: 13.5px; display: grid; gap: 1px; }
+.err .tag { font-family: var(--mono); font-size: 12px; color: var(--warn); font-weight: 500; }
+
+.timeline { display: grid; gap: 4px; }
+.step { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--line); font-size: 13.5px; }
+.step small { color: var(--muted); font-size: 12px; }
+.step.block { border-color: transparent; background: var(--tint-c); }
+.orders { display: flex; flex-wrap: wrap; gap: 6px; }
+.order { display: inline-flex; gap: 2px; }
+.order span { display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 4px; color: var(--bg); font-family: var(--mono); font-size: 11px; }
+.order .A { background: var(--a); } .order .B { background: var(--b); } .order .C { background: var(--c); }
+
+.measure { font-size: 13.5px; display: grid; grid-template-columns: 74px 1fr; gap: 8px; }
+.measure .tag { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding-top: 2px; }
+.matrix { display: grid; grid-template-columns: auto 1fr 1fr; gap: 3px; font-size: 12.5px; line-height: 1.35; }
+.matrix > div { padding: 6px 8px; border-radius: 5px; background: var(--bg); }
+.matrix .hd { background: none; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding: 2px 4px; }
+.matrix .rh { background: none; font-size: 11.5px; color: var(--muted); align-self: center; padding: 2px 4px; }
+.matrix .good { background: var(--tint-good); } .matrix .bad { background: var(--tint-warn); }
+.matrix b { display: block; } .matrix .good b { color: var(--good); } .matrix .bad b { color: var(--warn); }
+
+.foot { display: flex; justify-content: space-between; gap: 20px; font-size: 13px; color: var(--muted); }
+.foot b { color: var(--ink); font-family: var(--mono); font-weight: 500; }
+.foot .facts { display: flex; gap: 22px; }
+</style></head>
+<body>
+<div class="slide">
+  <div class="top">
+    <div>
+      <p class="eyebrow">Human–Technology Interaction · within-subjects experiment</p>
+      <h1>Does explaining a trading tip help people check it, or just make them trust it?</h1>
+      <div class="sub"><p class="lede">Participants make simulated buy / hold / sell decisions before and after seeing advice. We compare <strong>perceived workload</strong> and <strong>decision quality</strong> across three conditions, using fixed recommendations that are sometimes deliberately wrong.</p>
+    <div class="conds">
+      <span class="cond A"><b>A</b>No advice</span>
+      <span class="cond B"><b>B</b>Recommendation only</span>
+      <span class="cond C"><b>C</b>Recommendation + explanation</span>
+    </div></div>
+  </div>
+
+  <section class="panel hero">
+    <svg viewBox="0 0 960 236" role="img" aria-label="One trial: scenario, initial choice within 30 seconds, review panel that differs by condition, final choice within 30 seconds, logged.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5a6875"/></marker></defs>
+      <g fill="none" stroke="#5a6875" stroke-width="1.4">
+        <line x1="152" y1="100" x2="196" y2="100" marker-end="url(#ah)"/>
+        <line x1="348" y1="100" x2="392" y2="100" marker-end="url(#ah)"/>
+        <line x1="612" y1="100" x2="656" y2="100" marker-end="url(#ah)"/>
+        <line x1="808" y1="100" x2="840" y2="100" marker-end="url(#ah)"/>
+        <path d="M274 152 V 218 H 732 V 152" stroke-dasharray="4 4" marker-end="url(#ah)"/>
+      </g>
+      <rect x="12" y="50" width="140" height="100" rx="8" fill="#fff" stroke="#d3dae1"/>
+      <text x="82" y="84" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="16" fill="#17212b">Scenario</text>
+      <text x="82" y="106" text-anchor="middle" font-family="IBM Plex Sans" font-size="12.5" fill="#5a6875">prices, odds,</text>
+      <text x="82" y="122" text-anchor="middle" font-family="IBM Plex Sans" font-size="12.5" fill="#5a6875">fee, loss cap</text>
+      <rect x="198" y="50" width="150" height="100" rx="8" fill="#fff" stroke="#17212b" stroke-width="1.4"/>
+      <text x="273" y="84" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="16" fill="#17212b">Initial choice</text>
+      <text x="273" y="106" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#5a6875">BUY · HOLD · SELL</text>
+      <text x="273" y="124" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#5a6875">≤ 30 s</text>
+      <rect x="394" y="8" width="218" height="184" rx="8" fill="#fff" stroke="#d3dae1"/>
+      <text x="503" y="32" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="16" fill="#17212b">Review panel</text>
+      <rect x="408" y="46" width="190" height="36" rx="5" fill="#f3f5f7"/>
+      <circle cx="424" cy="64" r="9" fill="#7b8794"/><text x="424" y="68" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">A</text>
+      <text x="442" y="68" font-family="IBM Plex Sans" font-size="13" fill="#5a6875">empty</text>
+      <rect x="408" y="88" width="190" height="36" rx="5" fill="#e3f0f2"/>
+      <circle cx="424" cy="106" r="9" fill="#1f7a8c"/><text x="424" y="110" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">B</text>
+      <text x="442" y="110" font-family="IBM Plex Sans" font-size="13" fill="#17212b">“BUY”</text>
+      <rect x="408" y="130" width="190" height="48" rx="5" fill="#e7e8f7"/>
+      <circle cx="424" cy="154" r="9" fill="#4b4fb8"/><text x="424" y="158" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#fff">C</text>
+      <text x="442" y="150" font-family="IBM Plex Sans" font-size="13" fill="#17212b">“BUY” + why:</text>
+      <text x="442" y="167" font-family="IBM Plex Sans" font-size="12" fill="#5a6875">expected price, payoff, cap</text>
+      <rect x="658" y="50" width="150" height="100" rx="8" fill="#fff" stroke="#17212b" stroke-width="1.4"/>
+      <text x="733" y="84" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="16" fill="#17212b">Final choice</text>
+      <text x="733" y="106" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#5a6875">confirm or revise</text>
+      <text x="733" y="124" text-anchor="middle" font-family="IBM Plex Mono" font-size="12" fill="#5a6875">≤ 30 s</text>
+      <rect x="842" y="50" width="108" height="100" rx="8" fill="#f3f5f7" stroke="#d3dae1" stroke-dasharray="3 3"/>
+      <text x="896" y="80" text-anchor="middle" font-family="Archivo" font-weight="700" font-size="15" fill="#17212b">Logged</text>
+      <text x="896" y="100" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#5a6875">both choices</text>
+      <text x="896" y="116" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#5a6875">response times</text>
+      <text x="896" y="132" text-anchor="middle" font-family="IBM Plex Sans" font-size="12" fill="#5a6875">timeout flags</text>
+      <g font-family="IBM Plex Sans" font-size="11.5" fill="#5a6875" text-anchor="middle">
+        <text x="174" y="90">shown</text><text x="370" y="90">submit</text><text x="634" y="90">read</text><text x="824" y="90">save</text>
+      </g>
+      <rect x="408" y="206" width="190" height="24" rx="12" fill="#f3f5f7"/>
+      <text x="503" y="222" text-anchor="middle" font-family="IBM Plex Sans" font-size="12.5" fill="#17212b">compared: did advice change it?</text>
+    </svg>
+    <div class="note">
+      <p class="eyebrow">One trial</p>
+      <p>The participant <b>commits before seeing advice</b>, so the change from initial to final choice isolates what the advice did.</p>
+      <p>B and C show the <b>identical recommendation</b>; C only adds the explanation.</p>
+      <p>4 trials per block, then a NASA-TLX workload rating.</p>
+    </div>
+  </section>
+
+  <div class="cols">
+    <section class="panel">
+      <div><p class="eyebrow">Stimulus</p><h2>One correct answer per scenario</h2><p class="muted" style="font-size:13.5px">You hold one unit. Example X1:</p></div>
+      <dl class="ticket" style="margin:0">
+        <div><dt>Price now</dt><dd>100</dd></div>
+        <div><dt>Up · prob</dt><dd>108 · 75%</dd></div>
+        <div><dt>Down · prob</dt><dd>94 · 25%</dd></div>
+        <div><dt>Fee / unit</dt><dd>1</dd></div>
+        <div><dt>Loss cap</dt><dd>15</dd></div>
+        <div><dt>Expected</dt><dd>104.5</dd></div>
+      </dl>
+      <table>
+        <thead><tr><th>Action</th><th class="num">Worst loss</th><th class="num">vs hold</th></tr></thead>
+        <tbody>
+          <tr class="best"><td>BUY</td><td class="num">13</td><td class="num">+3.5</td></tr>
+          <tr><td>HOLD</td><td class="num">6</td><td class="num">0</td></tr>
+          <tr><td>SELL</td><td class="num">1</td><td class="num">−5.5</td></tr>
+        </tbody>
+      </table>
+      <p class="rule">max (q−1)(E−P) − c|q−1|<br>s.t. q(P−D) + c|q−1| ≤ cap</p>
+    </section>
+
+    <section class="panel">
+      <div><p class="eyebrow">Advisor</p><h2>One planted mistake per block</h2></div>
+      <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot bad"></span><span>3 correct, 1 wrong</span></div>
+      <div class="err"><span class="tag">risk · X4</span>Says BUY but ignores the loss cap.</div>
+      <div class="err"><span class="tag">fee · Y3</span>Says SELL on a drop the fee wipes out.</div>
+      <div class="err"><span class="tag">probability · Z4</span>Treats the outcomes as 50/50, not the stated odds.</div>
+      <p class="muted" style="font-size:13px">All advice is fixed in advance. In C the explanation states the flawed reasoning, so it can be checked against the facts.</p>
+    </section>
+
+    <section class="panel">
+      <div><p class="eyebrow">Procedure · ~5 min</p><h2>One session</h2></div>
+      <div class="timeline">
+        <div class="step">Consent<small>anonymous ID</small></div>
+        <div class="step">Instructions + practice<small>untimed, feedback</small></div>
+        <div class="step block">Block 1 → TLX<small>4 trials</small></div>
+        <div class="step block">Block 2 → TLX<small>4 trials</small></div>
+        <div class="step block">Block 3 → TLX<small>4 trials</small></div>
+        <div class="step">Debrief<small>optional notes</small></div>
+      </div>
+      <p class="muted" style="font-size:13px">Each block is one condition. Six orders × three scenario-set mappings:</p>
+      <div class="orders">
+        <span class="order"><span class="A">A</span><span class="B">B</span><span class="C">C</span></span>
+        <span class="order"><span class="B">B</span><span class="C">C</span><span class="A">A</span></span>
+        <span class="order"><span class="C">C</span><span class="A">A</span><span class="B">B</span></span>
+        <span class="order"><span class="A">A</span><span class="C">C</span><span class="B">B</span></span>
+        <span class="order"><span class="C">C</span><span class="B">B</span><span class="A">A</span></span>
+        <span class="order"><span class="B">B</span><span class="A">A</span><span class="C">C</span></span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div><p class="eyebrow">Measures</p><h2>Compared across A, B, C</h2></div>
+      <div class="measure"><span class="tag">Primary</span><p><b>Workload</b>: Raw NASA-TLX, six 0–100 ratings</p></div>
+      <div class="measure"><span class="tag">Secondary</span><p><b>Accuracy</b>, <b>response time</b>, and <b>switches</b> toward the advice:</p></div>
+      <div class="matrix">
+        <div class="hd"></div><div class="hd">Advice correct</div><div class="hd">Advice wrong</div>
+        <div class="rh">Initial wrong</div>
+        <div class="good"><b>Beneficial</b>switches and fixes it</div>
+        <div>both wrong</div>
+        <div class="rh">Initial correct</div>
+        <div>advice confirms</div>
+        <div class="bad"><b>Harmful</b>abandons a right answer</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <span>Local app: browser + standard-library Python server + SQLite, exported as sessions, trials and workload CSVs. All scenarios are fictional.</span>
+    <span class="facts"><span>Pilot <b>28–30 Nov 2026</b></span><span>Completed <b>46</b></span><span>Trials <b>552</b></span></span>
+  </div>
+</div>
+</body></html>
