@@ -1,4 +1,4 @@
-# Trading Decisions — HTI pilot
+# Trading Decisions — HTI pilot 
 
 A local research app for comparing no advice, a simulated recommendation, and the same recommendation with an explanation. It uses the **short pilot format** (12 scored trials per participant), not the full 36-trial main study. It needs no internet, external packages, account, or lab sensors.
 
